@@ -1,0 +1,82 @@
+.ListCardContainer {
+  display: grid;
+  box-sizing: border-box;
+  height: 160px;
+  width: 100%;
+  position: relative;
+  padding: 10px;
+  column-gap: 10px;
+  row-gap: 4px;
+  border-radius: 4px;
+  border: 1px solid darkgray;
+  background-color: beige;
+  color: #08060d;
+  line-height: 1.2;
+  /* image | rating | reviewCount (takes the remaining width) */
+  grid-template-columns: 140px max-content minmax(0, 1fr);
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    "image brand    brand"
+    "image title    title"
+    "image rating   reviewCount"
+    "image discountPercent price"
+    "image mrp      mrp"
+    "image mycolor  mycolor";
+  align-items: center;
+}
+.img_url {
+  grid-area: image;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.title {
+  grid-area: title;
+  font-weight: 400;
+  text-align: left;
+  font-size: medium;
+  /* keep long titles on one line so the rows stay aligned */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.brand {
+  grid-area: brand;
+  font-weight: 600;
+  text-align: left;
+  font-size: medium;
+}
+.rating {
+  grid-area: rating;
+  font-size: 18px;
+  text-align: left;
+}
+.reviewCount {
+  grid-area: reviewCount;
+  font-size: 18px;
+  text-align: left;
+}
+.discountPercent {
+  grid-area: discountPercent;
+  font-size: 18px;
+  color: #b91c1c;
+  text-align: left;
+}
+.price {
+  grid-area: price;
+  font-size: 18px;
+  text-align: left;
+}
+.mrp {
+  grid-area: mrp;
+  font-size: 12px;
+  text-align: left;
+  text-decoration: line-through;
+}
+.color {
+  grid-area: mycolor;
+  font-size: 18px;
+  text-align: left;
+}
